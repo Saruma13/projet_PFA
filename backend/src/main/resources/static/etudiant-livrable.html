@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etudiant - Livrable</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell" id="adminShell">
+    <aside class="sidebar">
+        <div class="sidebar-brand"><img src="/img/ensias-logo.png" alt="ENSIAS"></div>
+        <ul class="sidebar-nav">
+            <li><a href="/etudiant-dashboard.html"><i class="bi bi-house-door-fill"></i> Accueil</a></li>
+            <li><a href="/etudiant-calendrier.html"><i class="bi bi-calendar3"></i> Calendrier</a></li>
+            <li>
+                <a href="#"><i class="bi bi-lightbulb"></i> Livrables</a>
+                <ul class="sidebar-sub" id="sidebarLivrables"></ul>
+            </li>
+            <li>
+                <a href="#"><i class="bi bi-people-fill"></i> mon groupe</a>
+                <ul class="sidebar-sub" id="sidebarGroupe"></ul>
+            </li>
+            <li><a href="/etudiant-issues.html"><i class="bi bi-exclamation-diamond"></i> Issues</a></li>
+        </ul>
+        <div class="sidebar-foot">
+            <i class="bi bi-person-circle"></i>
+            <div class="foot-name" id="etudiantName">Nom de<br>l'utilisateur</div>
+        </div>
+    </aside>
+
+    <div class="admin-body">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+            <img src="/img/ensias-logo.png" alt="ENSIAS" class="topbar-logo">
+            <h1 class="topbar-title" id="livrableTitre">Livrable</h1>
+            <div class="topbar-spacer"></div>
+            <div class="notif-menu">
+                <button class="notif-bell" id="notifBell" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+                    <i class="bi bi-chevron-down" style="font-size:0.8rem;"></i>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-titre">Notifications</div>
+                    <div id="notifListe"></div>
+                </div>
+            </div>
+            <div class="topbar-search"><i class="bi bi-search"></i><input type="text" placeholder="Rechercher..."></div>
+            <i class="bi bi-person-circle topbar-user"></i>
+        </header>
+
+        <main class="admin-content">
+            <div class="depot-card">
+                <p class="depot-delai">Delai: <span id="delai">-</span></p>
+
+                <div class="depot-zone">
+                    <span class="depot-label">Deposer le livrable:</span>
+                    <button class="depot-upload-btn" id="uploadBtn" title="Choisir un fichier">
+                        <i class="bi bi-file-earmark-arrow-up"></i>
+                    </button>
+                    <input type="file" id="fileInput" style="display:none;">
+                    <span id="fileName" style="color:#7a6f6c;"></span>
+                </div>
+
+                <div class="depot-feedback" id="feedback"></div>
+
+                <!-- Liste des versions deposees -->
+                <div id="versionsListe" style="margin-top:1rem;"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="/js/etudiant-common.js"></script>
+<script src="/js/etudiant-livrable.js"></script>
+</body>
+</html>
