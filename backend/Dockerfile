@@ -20,9 +20,10 @@ RUN mvn -B -DskipTests clean package
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 
-# Repertoire de donnees persistantes (base SQLite + fichiers televerses)
+# Repertoire de donnees (base SQLite + fichiers televerses).
+# NB : pas d'instruction VOLUME ici (non supportee par Railway).
+# Pour persister les donnees, monter un "Railway Volume" sur /app/data.
 RUN mkdir -p /app/data/uploads
-VOLUME /app/data
 
 # Copie du JAR construit a l'etape precedente
 COPY --from=build /app/target/*.jar app.jar
