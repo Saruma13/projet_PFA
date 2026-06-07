@@ -22,7 +22,6 @@ WORKDIR /app
 
 # Repertoire de donnees persistantes (base SQLite + fichiers televerses)
 RUN mkdir -p /app/data/uploads
-VOLUME /app/data
 
 # Copie du JAR construit a l'etape precedente
 COPY --from=build /app/target/*.jar app.jar
