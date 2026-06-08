@@ -131,6 +131,12 @@ public class AdminController {
         return adminService.echeances();
     }
 
+    /** Toutes les issues de la plateforme (avec leur statut). */
+    @GetMapping("/issues")
+    public List<ma.ensias.livrables.dto.encadrant.IssueDto> issues() {
+        return adminService.listerIssues();
+    }
+
     /**
      * Export CSV du rapport d'avancement (stats globales + detail par groupe).
      * Renvoie un fichier telechargeable, pour produire des rapports direction.

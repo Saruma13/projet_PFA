@@ -54,13 +54,27 @@
 
             // Colonne 1 : nom du livrable + bouton telechargement
             const td1 = document.createElement("td");
-            const dl = s.fichierUrl
-                ? '<a class="dl-btn" href="' + s.fichierUrl + '" title="Telecharger" download><i class="bi bi-download"></i></a>'
-                : '<button class="dl-btn" title="Aucun fichier" disabled><i class="bi bi-download"></i></button>';
-            td1.innerHTML = '<div class="livrable-cell"><span>' +
+            const cell = document.createElement("div");
+            cell.className = "livrable-cell";
+            cell.innerHTML = '<span>' +
                 (s.livrableNom || "Livrable") +
                 (s.numeroVersion ? ' <small>(v' + s.numeroVersion + ')</small>' : '') +
-                '</span>' + dl + '</div>';
+                '</span>';
+
+            const dlBtn = document.createElement("button");
+            dlBtn.className = "dl-btn";
+            dlBtn.innerHTML = '<i class="bi bi-download"></i>';
+            if (s.fichierUrl) {
+                dlBtn.title = "Telecharger le document";
+                dlBtn.addEventListener("click", function () {
+                    telechargerFichier(s.fichierUrl, dlBtn);
+                });
+            } else {
+                dlBtn.title = "Aucun fichier";
+                dlBtn.disabled = true;
+            }
+            cell.appendChild(dlBtn);
+            td1.appendChild(cell);
 
             // Colonne 2 : date de depot
             const td2 = document.createElement("td");
@@ -89,6 +103,45 @@
                 tbody.appendChild(trc);
             }
         });
+    }
+
+    /**
+     * Telecharge un fichier protege en envoyant le token JWT (un simple lien
+     * <a download> ne peut pas porter l'en-tete Authorization, d'ou ce fetch).
+     */
+    async function telechargerFichier(url, btn) {
+        const ancien = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split"></i>';
+        try {
+            const response = await fetch(url, {
+                headers: { "Authorization": "Bearer " + Encadrant.getToken() }
+            });
+            if (!response.ok) {
+                throw new Error("Telechargement impossible (" + response.status + ")");
+            }
+            // Nom de fichier propose par le serveur
+            let nom = "livrable";
+            const dispo = response.headers.get("Content-Disposition");
+            if (dispo) {
+                const m = dispo.match(/filename="?([^"]+)"?/);
+                if (m) { nom = m[1]; }
+            }
+            const blob = await response.blob();
+            const objectUrl = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = objectUrl;
+            a.download = nom;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            window.URL.revokeObjectURL(objectUrl);
+        } catch (e) {
+            alert("Echec du telechargement : " + e.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = ancien;
+        }
     }
 
     /** Construit la cellule d'actions selon le statut de la soumission. */

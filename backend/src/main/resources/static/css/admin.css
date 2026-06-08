@@ -347,17 +347,24 @@ html, body {
     background: #fff;
     border-radius: 16px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
-    max-width: 560px;
+    max-width: 680px;
     margin: 0 auto;
-    padding: 1.4rem 1.6rem;
+    padding: 1.4rem 1.8rem;
 }
 
 .avancement-row {
     display: grid;
-    grid-template-columns: 40px 1fr 120px 50px;
+    grid-template-columns: 48px minmax(90px, 1.4fr) minmax(120px, 2fr) 56px;
     align-items: center;
-    gap: 0.8rem;
-    padding: 0.45rem 0;
+    column-gap: 1.1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f5e7e3;
+}
+
+.avancement-row > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .progress-track {
@@ -1365,3 +1372,132 @@ html, body {
 .etat-icone { font-size: 1.4rem; }
 .etat-titre { flex: 1; color: var(--texte-fonce); }
 .etat-statut { min-width: 110px; text-align: left; color: var(--texte-fonce); font-weight: 500; }
+
+/* =========================================================================
+   Recherche globale (resultats sous la barre de recherche)
+   ========================================================================= */
+.topbar-search {
+    position: relative;
+}
+
+.search-results {
+    position: absolute;
+    top: 115%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    max-height: 340px;
+    overflow-y: auto;
+    display: none;
+    z-index: 70;
+    min-width: 260px;
+}
+.search-results.open { display: block; }
+
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    text-decoration: none;
+    color: var(--texte-fonce);
+    border-bottom: 1px solid #f3e7e4;
+}
+.search-item:hover { background: var(--rose-clair); }
+
+.search-type {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--rose-accent);
+    border-radius: 10px;
+    padding: 0.1rem 0.5rem;
+    flex-shrink: 0;
+}
+.search-lib { font-weight: 600; }
+.search-sub { color: var(--texte-doux); margin-left: auto; }
+.search-empty {
+    padding: 0.8rem 0.9rem;
+    color: var(--texte-doux);
+    font-style: italic;
+}
+
+/* =========================================================================
+   Page Issues admin : filtres + tableau
+   ========================================================================= */
+.issue-filtres {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+}
+.filtre-btn {
+    background: #fff;
+    border: 1px solid #e0cdc8;
+    border-radius: 18px;
+    padding: 0.4rem 1.1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--texte-fonce);
+    transition: all 0.15s ease;
+}
+.filtre-btn:hover { border-color: var(--rose-accent); }
+.filtre-btn.actif {
+    background: var(--rose-accent);
+    color: #fff;
+    border-color: var(--rose-accent);
+}
+
+.issues-table-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+}
+.issues-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.issues-admin-table thead th {
+    text-align: left;
+    padding: 0.7rem 0.8rem;
+    color: var(--rose-accent);
+    border-bottom: 2px solid #f0ddd8;
+    font-size: 0.95rem;
+}
+.issues-admin-table tbody td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid #f5ebe8;
+    font-size: 0.92rem;
+    vertical-align: top;
+}
+.issues-admin-table tbody td small { color: var(--texte-doux); }
+
+.issue-badge {
+    display: inline-block;
+    padding: 0.18rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.issue-OPEN { background: #fdeccb; color: #8a5a00; }
+.issue-IN_PROGRESS { background: #d9e8fd; color: #1a55b0; }
+.issue-BLOCKED { background: #fbded9; color: #a3342a; }
+.issue-DONE { background: #d6f0df; color: #1d7a44; }
+
+/* Bouton de telechargement inline (versions etudiant) */
+.dl-inline {
+    background: none;
+    border: none;
+    color: var(--rose-accent);
+    cursor: pointer;
+    font-size: 1.05rem;
+    padding: 0 0.2rem;
+}
+.dl-inline:hover { color: #d4503f; }

@@ -32,6 +32,7 @@ public class AdminService {
     private final ProjetRepository projetRepository;
     private final LivrableAttenduRepository livrableRepository;
     private final SoumissionLivrableRepository soumissionRepository;
+    private final IssueRepository issueRepository;
     private final PasswordEncoder passwordEncoder;
 
     public AdminService(UtilisateurRepository utilisateurRepository,
@@ -39,12 +40,14 @@ public class AdminService {
                         ProjetRepository projetRepository,
                         LivrableAttenduRepository livrableRepository,
                         SoumissionLivrableRepository soumissionRepository,
+                        IssueRepository issueRepository,
                         PasswordEncoder passwordEncoder) {
         this.utilisateurRepository = utilisateurRepository;
         this.promotionRepository = promotionRepository;
         this.projetRepository = projetRepository;
         this.livrableRepository = livrableRepository;
         this.soumissionRepository = soumissionRepository;
+        this.issueRepository = issueRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -178,6 +181,16 @@ public class AdminService {
         return livrableRepository.findAll().stream()
                 .filter(l -> l.getDateLimite() != null)
                 .map(ma.ensias.livrables.dto.EcheanceDto::from)
+                .collect(Collectors.toList());
+    }
+
+    /** Toutes les issues de la plateforme (avec leur statut), pour l'admin. */
+    public List<ma.ensias.livrables.dto.encadrant.IssueDto> listerIssues() {
+        return issueRepository.findAll().stream()
+                .sorted(java.util.Comparator.comparing(
+                        Issue::getDateCreation,
+                        java.util.Comparator.nullsLast(java.util.Comparator.reverseOrder())))
+                .map(ma.ensias.livrables.dto.encadrant.IssueDto::from)
                 .collect(Collectors.toList());
     }
 

@@ -60,7 +60,7 @@
             const libelle = LIBELLES[statut] || statut;
 
             const lien = s.fichierUrl
-                ? '<a href="' + s.fichierUrl + '" download title="Telecharger"><i class="bi bi-download"></i></a>'
+                ? '<button class="dl-inline" data-url="' + s.fichierUrl + '" title="Telecharger"><i class="bi bi-download"></i></button>'
                 : '';
 
             let retour = "";
@@ -83,6 +83,48 @@
                 alert("Commentaire de l'encadrant :\n\n" + btn.getAttribute("data-com"));
             });
         });
+
+        // Telechargement protege (token JWT)
+        versionsEl.querySelectorAll(".dl-inline").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                telechargerFichier(btn.getAttribute("data-url"), btn);
+            });
+        });
+    }
+
+    /** Telecharge un fichier protege en envoyant le token JWT. */
+    async function telechargerFichier(url, btn) {
+        const ancien = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split"></i>';
+        try {
+            const response = await fetch(url, {
+                headers: { "Authorization": "Bearer " + Etudiant.getToken() }
+            });
+            if (!response.ok) {
+                throw new Error("Telechargement impossible (" + response.status + ")");
+            }
+            let nom = "livrable";
+            const dispo = response.headers.get("Content-Disposition");
+            if (dispo) {
+                const m = dispo.match(/filename="?([^"]+)"?/);
+                if (m) { nom = m[1]; }
+            }
+            const blob = await response.blob();
+            const objectUrl = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = objectUrl;
+            a.download = nom;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            window.URL.revokeObjectURL(objectUrl);
+        } catch (e) {
+            alert("Echec du telechargement : " + e.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = ancien;
+        }
     }
 
     async function charger() {

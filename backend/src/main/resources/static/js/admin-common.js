@@ -119,6 +119,126 @@ const Admin = (function () {
 
         // Remplit dynamiquement les sous-listes "Encadrants" et "Groupes"
         chargerListesSidebar();
+
+        // Active la recherche globale dans l'en-tete
+        initRecherche();
+    }
+
+    // =====================================================================
+    //  RECHERCHE GLOBALE (en-tete admin)
+    //  Indexe encadrants, etudiants, groupes, promotions et livrables,
+    //  puis filtre selon la saisie (insensible casse/accents).
+    // =====================================================================
+    let indexRecherche = null;
+
+    /** Normalise une chaine : minuscules + suppression des accents. */
+    function normaliser(s) {
+        return (s || "")
+            .toString()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    /** Construit (une seule fois) l'index des entites recherchables. */
+    async function construireIndex() {
+        if (indexRecherche) { return indexRecherche; }
+        const items = [];
+        const ajouter = function (libelle, type, url, sousTitre) {
+            items.push({ libelle: libelle, type: type, url: url, sousTitre: sousTitre || "" });
+        };
+        try {
+            const enc = await api("/admin/encadrants");
+            (enc || []).forEach(function (e) {
+                ajouter(e.prenom + " " + e.nom, "Encadrant", "/admin-encadrant.html", e.email);
+            });
+        } catch (e) { /* ignore */ }
+        try {
+            const etu = await api("/admin/etudiants");
+            (etu || []).forEach(function (e) {
+                ajouter(e.prenom + " " + e.nom, "Etudiant", "/admin-eleve.html", e.email);
+            });
+        } catch (e) { /* ignore */ }
+        try {
+            const grp = await api("/admin/groupes");
+            (grp || []).forEach(function (g) {
+                ajouter(g.nom, "Groupe", "/admin-groupe.html", g.encadrantNomComplet || "");
+            });
+        } catch (e) { /* ignore */ }
+        try {
+            const promos = await api("/admin/promotions");
+            (promos || []).forEach(function (p) {
+                ajouter(p.libelle, "Promotion",
+                    "/admin-archive-promotion.html?id=" + encodeURIComponent(p.id),
+                    p.anneeAcademique ? (p.anneeAcademique + "/" + (p.anneeAcademique + 1)) : "");
+            });
+        } catch (e) { /* ignore */ }
+        try {
+            const livs = await api("/admin/livrables");
+            (livs || []).forEach(function (l) {
+                ajouter(l.nom, "Livrable", "/admin-livrable.html", l.projetNom || "");
+            });
+        } catch (e) { /* ignore */ }
+
+        indexRecherche = items;
+        return items;
+    }
+
+    /** Filtre l'index selon la requete (tous les mots doivent matcher). */
+    function rechercher(items, requete) {
+        const mots = normaliser(requete).split(/\s+/).filter(Boolean);
+        if (mots.length === 0) { return []; }
+        return items.filter(function (it) {
+            const cible = normaliser(it.libelle + " " + it.type + " " + it.sousTitre);
+            return mots.every(function (m) { return cible.indexOf(m) !== -1; });
+        }).slice(0, 8);
+    }
+
+    function initRecherche() {
+        const input = document.getElementById("globalSearch")
+            || document.querySelector(".topbar-search input");
+        if (!input) { return; }
+
+        // Conteneur de resultats (cree si absent)
+        let box = document.getElementById("searchResults");
+        if (!box) {
+            box = document.createElement("div");
+            box.id = "searchResults";
+            box.className = "search-results";
+            input.parentElement.appendChild(box);
+        }
+
+        let timer = null;
+        input.addEventListener("input", function () {
+            const q = input.value.trim();
+            clearTimeout(timer);
+            if (q.length < 1) { box.classList.remove("open"); box.innerHTML = ""; return; }
+            timer = setTimeout(async function () {
+                const items = await construireIndex();
+                const res = rechercher(items, q);
+                box.innerHTML = "";
+                if (res.length === 0) {
+                    box.innerHTML = '<div class="search-empty">Aucun resultat</div>';
+                } else {
+                    res.forEach(function (r) {
+                        const a = document.createElement("a");
+                        a.className = "search-item";
+                        a.href = r.url;
+                        a.innerHTML = '<span class="search-type">' + r.type + '</span>'
+                            + '<span class="search-lib">' + r.libelle + '</span>'
+                            + (r.sousTitre ? '<small class="search-sub">' + r.sousTitre + '</small>' : '');
+                        box.appendChild(a);
+                    });
+                }
+                box.classList.add("open");
+            }, 180);
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!input.parentElement.contains(e.target)) {
+                box.classList.remove("open");
+            }
+        });
     }
 
     /** Libelle lisible d'un role. */
