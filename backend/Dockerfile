@@ -28,11 +28,13 @@ RUN mkdir -p /app/data/uploads
 # Copie du JAR construit a l'etape precedente
 COPY --from=build /app/target/*.jar app.jar
 
-# Le stockage et la base pointent vers le volume persistant
+# Le stockage et la base pointent vers le volume persistant (valeurs par
+# defaut, surchargeables par les variables d'environnement de l'hebergeur).
 ENV STORAGE_LOCATION=/app/data/uploads
 ENV DB_URL=jdbc:sqlite:/app/data/livrables.db
-ENV PORT=8080
 
+# Le port est fourni par l'hebergeur via la variable PORT (Render, Railway...).
+# L'application lit ${PORT:8080}, donc 8080 par defaut en local.
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
