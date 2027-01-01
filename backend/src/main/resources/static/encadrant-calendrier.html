@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encadrant - Calendrier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell" id="adminShell">
+    <aside class="sidebar">
+        <div class="sidebar-brand"><img src="/img/ensias-logo.png" alt="ENSIAS"></div>
+        <ul class="sidebar-nav">
+            <li><a href="/encadrant-dashboard.html"><i class="bi bi-house-door-fill"></i> Accueil</a></li>
+            <li><a href="/encadrant-calendrier.html" class="active"><i class="bi bi-calendar3"></i> Calendrier</a></li>
+            <li>
+                <a href="#"><i class="bi bi-people-fill"></i> Groupes</a>
+                <ul class="sidebar-sub" id="sidebarGroupes"></ul>
+            </li>
+            <li><a href="/encadrant-issues.html"><i class="bi bi-exclamation-diamond"></i> Issues</a></li>
+        </ul>
+        <div class="sidebar-foot">
+            <i class="bi bi-person-circle"></i>
+            <div class="foot-name" id="encadrantName">nom de<br>L'Encadrant</div>
+        </div>
+    </aside>
+
+    <div class="admin-body">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+            <img src="/img/ensias-logo.png" alt="ENSIAS" class="topbar-logo">
+            <div class="topbar-spacer"></div>
+            <div class="notif-menu">
+                <button class="notif-bell" id="notifBell" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+                    <i class="bi bi-chevron-down" style="font-size:0.8rem;"></i>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-titre">Notifications</div>
+                    <div id="notifListe"></div>
+                </div>
+            </div>
+            <div class="topbar-search"><i class="bi bi-search"></i><input type="text" placeholder="Rechercher..."></div>
+            <i class="bi bi-person-circle topbar-user"></i>
+        </header>
+
+        <main class="admin-content">
+            <h2 class="dashboard-title">Calendrier</h2>
+            <div class="calendar-card">
+                <div class="calendar-nav">
+                    <button class="cal-nav-btn" id="prevMonth"><i class="bi bi-chevron-left"></i></button>
+                    <span class="calendar-month" id="calendarMonth">Mois Annee</span>
+                    <button class="cal-nav-btn" id="nextMonth"><i class="bi bi-chevron-right"></i></button>
+                    <button class="cal-today-btn" id="todayBtn">Aujourd'hui</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span>
+                    <span>Ven</span><span>Sam</span><span>Dim</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="/js/encadrant-common.js"></script>
+<script src="/js/admin-calendrier.js"></script>
+</body>
+</html>

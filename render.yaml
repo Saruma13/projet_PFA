@@ -1,0 +1,35 @@
+# ===========================================================================
+#  Render Blueprint - Plateforme de depot de livrables (ENSIAS)
+#  Deploiement gratuit via Docker (offre Free, sans carte bancaire).
+#  Voir : https://render.com  -> New +  -> Blueprint  -> connecter ce depot.
+# ===========================================================================
+services:
+  - type: web
+    name: plateforme-livrables
+    runtime: docker
+    plan: free
+    # Le Dockerfile est dans le sous-dossier backend/
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /login.html
+    envVars:
+      # Cle JWT en Base64 - generee aleatoirement par Render
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_SEED_ADMIN_EMAIL
+        value: admin@ensias.ma
+      # Mot de passe admin initial - a definir dans le dashboard Render
+      - key: APP_SEED_ADMIN_PASSWORD
+        sync: false
+      - key: APP_SEED_ENABLED
+        value: "true"
+      # Stockage et base sur le disque persistant monte ci-dessous
+      - key: STORAGE_LOCATION
+        value: /app/data/uploads
+      - key: DB_URL
+        value: jdbc:sqlite:/app/data/livrables.db
+    # Disque persistant (base SQLite + fichiers televerses)
+    disk:
+      name: livrables-data
+      mountPath: /app/data
+      sizeGB: 1
