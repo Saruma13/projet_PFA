@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étudiant - Accueil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell" id="adminShell">
+    <aside class="sidebar">
+        <div class="sidebar-brand"></div>
+        <ul class="sidebar-nav">
+            <li><a href="/etudiant-dashboard.html" class="active"><i class="bi bi-house-door-fill"></i> Accueil</a></li>
+            <li><a href="/etudiant-calendrier.html"><i class="bi bi-calendar3"></i> Calendrier</a></li>
+            <li>
+                <a href="#"><i class="bi bi-lightbulb"></i> Livrables</a>
+                <ul class="sidebar-sub" id="sidebarLivrables"></ul>
+            </li>
+            <li>
+                <a href="#"><i class="bi bi-people-fill"></i> mon groupe</a>
+                <ul class="sidebar-sub" id="sidebarGroupe"></ul>
+            </li>
+            <li><a href="/etudiant-issues.html"><i class="bi bi-exclamation-diamond"></i> Issues</a></li>
+        </ul>
+        <div class="sidebar-foot">
+            <i class="bi bi-person-circle"></i>
+            <div class="foot-name" id="etudiantName">Nom de<br>l'utilisateur</div>
+        </div>
+    </aside>
+
+    <div class="admin-body">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+            <img src="/img/ensias-logo.png" alt="ENSIAS" class="topbar-logo">
+            <div class="topbar-spacer"></div>
+            <div class="notif-menu">
+                <button class="notif-bell" id="notifBell" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+                    <i class="bi bi-chevron-down" style="font-size:0.8rem;"></i>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-titre">Notifications</div>
+                    <div id="notifListe"></div>
+                </div>
+            </div>
+            <div class="topbar-search"><i class="bi bi-search"></i><input type="text" placeholder="Rechercher..."></div>
+            <i class="bi bi-person-circle topbar-user"></i>
+        </header>
+
+        <main class="admin-content">
+            <!-- En-tete Projet -->
+            <h2 class="dashboard-title">Projet</h2>
+            <div class="projet-card">
+                <p><strong>Titre:</strong> <span id="projetTitre">-</span></p>
+                <p><strong>Description:</strong> <span id="projetDescription">-</span></p>
+            </div>
+
+            <!-- Tableau de bord des livrables -->
+            <h2 class="dashboard-title" style="margin-top:1.6rem;">Tableau de bord</h2>
+            <div class="etu-board">
+                <div class="etu-board-head">
+                    <span>Livrables</span>
+                    <span>Statut</span>
+                    <span>Retour de l'encadrant</span>
+                </div>
+                <div id="boardBody"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="/js/etudiant-common.js"></script>
+<script src="/js/etudiant-dashboard.js"></script>
+</body>
+</html>

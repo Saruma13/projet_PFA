@@ -1,0 +1,39 @@
+# ===========================================================================
+#  .gitignore - Plateforme de depot de livrables (ENSIAS)
+# ===========================================================================
+
+# --- Build Maven ---
+backend/target/
+**/target/
+
+# --- Base de donnees SQLite & fichiers televerses (donnees locales) ---
+backend/data/
+data/
+
+# --- Maven telecharge localement (ne pas versionner) ---
+tools/
+maven.zip
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# --- Logs ---
+*.log
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Documents de conception sources (deja livres a part) ---
+# (decommenter si vous ne souhaitez pas versionner les PDF/DOCX)
+# *.pdf
+# *.docx
+
+# --- Fichiers temporaires ---
+*.tmp
+_*.ps1

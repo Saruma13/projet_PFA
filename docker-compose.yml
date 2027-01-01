@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pfa-livrables
+    ports:
+      - "8080:8080"
+    volumes:
+      # SQLite + uploads persistants sur ta machine
+      - ./code_src/db/data:/app/data
+    environment:
+      # Base de données
+      DB_URL: jdbc:sqlite:/app/data/livrables.db
+
+      # JWT — change cette clé en production !
+      JWT_SECRET: Y2hhbmdlLW1lLWVuLXByb2R1Y3Rpb24tc2VjcmV0LWtleS1lbnNpYXMtcGZhLTIwMjUtbG9uZy1lbm91Z2g=
+
+      # Stockage fichiers
+      STORAGE_LOCATION: /app/data/uploads
+
+      # Seed : cree uniquement le compte admin si la base est vide
+      APP_SEED_ENABLED: "true"
+      APP_SEED_ADMIN_EMAIL: admin@ensias.ma
+      APP_SEED_ADMIN_PASSWORD: Admin@123
+
+      # Port
+      PORT: 8080
+
+    restart: unless-stopped
